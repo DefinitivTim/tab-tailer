@@ -1,6 +1,6 @@
-<img src="logo.png" width="128" alt="Tab Tailor logo">
+<img src="logo.png" width="256" alt="DefinitivTim's Tab Tailor logo">
 
-# Tab Tailor
+# DefinitivTim's Tab Tailor
 
 Rearrange, rename, hide and refill creative mode tabs, and split long tabs into titled sections
 (header rows like in Create: Aeronautics). Everything is configured with small JSON files that may

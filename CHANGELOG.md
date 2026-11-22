@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+### Changes
+- The mod is now shown as "DefinitivTim's Tab Tailor" in the mod list. Mod ID, config folder and commands are unchanged
+- New mod logo: chunky pixel lettering instead of the old picture
+- The logo is no longer blurred in the mod list
+
 ## 1.0.1
 
 ### Fixes
