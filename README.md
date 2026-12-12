@@ -7,16 +7,11 @@ Rearrange, rename, hide and refill creative mode tabs, and split long tabs into 
 contain comments, and can be reloaded in game.
 
 - Minecraft 1.21.1, NeoForge 21.1.264+
+- No required mods. Optional support for EMI, REMI, Create Simulated / Aeronautics, Create Propulsion,
+  Create Flight Control, Let's Do mods and Vanilla Backport (see [Tab file](#tab-file))
 - Client side only. Servers do not need it, players without it see the normal tabs.
-- License: MIT, free to use in modpacks
-- Made with AI assistance, see [AI notice](#ai-notice)
-
-## AI notice
-
-The code of Tab Tailor was written by Claude (Anthropic), an AI. The idea, the requirements, the design
-decisions and all testing come from DefinitivTim: he decided what the mod does and how it looks and behaves,
-tested every version in game in his modpack, found the bugs and checked the fixes. Bug reports and pull
-requests are welcome.
+- Mod ID `tabtailor`, current version 1.0.2
+- License: MIT. Made with AI assistance, see [AI notice](#ai-notice)
 
 ## Files
 
@@ -157,16 +152,6 @@ Keys: `background`, `slot`, `background_active`, `border_active`, `button`, `but
 }
 ```
 
-## Building
-
-```
-./gradlew build
-```
-
-The jar ends up in `build/libs/`. Every push is also built by GitHub Actions (see the Actions tab for the jar).
-
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
-
 ## How it works
 
 - Tab contents are rewritten right after Minecraft builds the normal tabs and before the search tab
@@ -175,3 +160,38 @@ See [CHANGELOG.md](CHANGELOG.md) for the version history.
   header row on which the title is drawn. Clicks on header rows are ignored.
 - Order and hiding are applied to NeoForge's sorted tab list, which the creative screen pages are
   built from. Search, hotbar, inventory and operator tabs stay on every page.
+
+## Status
+
+- Versions 1.0.0 to 1.0.2 are tested in game in the Farbound modpack. Jars are attached to the
+  [GitHub releases](https://github.com/DefinitivTim/tab-tailer/releases).
+- The support for other mods (side bars, section banners, REMI) changes those mods at runtime and only applies when
+  they are installed. If one of them changes its internals in an update, that part simply has no effect and the
+  normal behaviour of that mod stays.
+- New tabs (`"new_tab": true`) need a game restart, everything else works with `/tabtailor reload`.
+- If another mod keeps changing the items of a tab while it is open, Tab Tailor skips the sections in that tab and
+  says so in the log.
+- Bugs and ideas: use the issue forms on GitHub.
+
+## Building
+
+```
+./gradlew build
+```
+
+The jar ends up in `build/libs/`. Every push is also built by GitHub Actions (see the Actions tab for the jar).
+
+See [CHANGELOG.md](CHANGELOG.md) for the version history and
+[docs/DEVELOPMENT_NOTES.md](docs/DEVELOPMENT_NOTES.md) for the design notes of every version.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Free to use in modpacks and in other projects.
+The mods Tab Tailor adjusts at runtime keep their own licenses. Tab Tailor contains none of their code.
+
+## AI notice
+
+The code of Tab Tailor was written by Claude (Anthropic), an AI. The idea, the requirements, the design
+decisions and all testing come from DefinitivTim: he decided what the mod does and how it looks and behaves,
+tested every version in game in his modpack, found the bugs and checked the fixes. Bug reports and pull
+requests are welcome.
